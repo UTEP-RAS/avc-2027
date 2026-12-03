@@ -1,0 +1,9 @@
+# One Rust version for the whole team. rustup reads this automatically inside the repo,
+# so everyone (and CI) builds with exactly the same compiler.
+# Bump it in a PR, never locally.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+# Pico 2 (RP2350, Cortex-M33) firmware target
+targets = ["thumbv8m.main-none-eabihf", "riscv32imac-unknown-none-elf"]
