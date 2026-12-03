@@ -74,19 +74,8 @@ require_ref() { # dir expected_ref
 [[ $EUID -ne 0 ]] || die "Run as your normal user, not root. The script calls sudo when it needs to."
 # shellcheck disable=SC1091
 . /etc/os-release
-[[ "${VERSION_CODENAME:-}" == "$UBUNTU_CODENAME_PIN" ]] || die "Needs Ubuntu 24.04 ($UBUNTU_CODENAME_PIN); found ${PRETTY_NAME:-unknown}."
+[[ "${VERSION_CODENAME:-}" == "noble" ]] || die "Needs Ubuntu 24.04 (noble); found ${PRETTY_NAME:-unknown}."
 step "Preflight: $(uname -m), ${PRETTY_NAME}"
-
-if [[ -n "${ROS_DISTRO:-}" && "${ROS_DISTRO}" != "$ROS_DISTRO_PIN" ]]; then
-  die "This shell has ROS '$ROS_DISTRO' sourced. Remove that from ~/.bashrc, open a new terminal, re-run."
-fi
-if [[ -d /opt/ros ]]; then
-  for d in /opt/ros/*; do
-    if [[ -d "$d" && "$(basename "$d")" != "$ROS_DISTRO_PIN" ]]; then
-      warn "Found another ROS install: $d. The team uses only /opt/ros/$ROS_DISTRO_PIN; never source $d."
-    fi
-  done
-fi
 
 sudo apt-get update
 sudo apt-get install -y curl git software-properties-common locales mesa-utils
